@@ -14,11 +14,12 @@ test('los archivos locales que carga index.html existen',()=>{
   for(const f of locales)assert.ok(existsSync(path.join(raiz,f)),`no existe ${f}`);
 });
 
-test('noaa.js y meteo.js se cargan antes que app.js',()=>{
+test('noaa.js, meteo.js y enso.js se cargan antes que app.js',()=>{
   const i=f=>html.indexOf(`src="js/${f}"`);
-  assert.ok(i('noaa.js')>=0&&i('meteo.js')>=0&&i('app.js')>=0,'falta algún script');
+  assert.ok(i('noaa.js')>=0&&i('meteo.js')>=0&&i('enso.js')>=0&&i('app.js')>=0,'falta algún script');
   assert.ok(i('noaa.js')<i('app.js'),'noaa.js debe ir antes de app.js');
   assert.ok(i('meteo.js')<i('app.js'),'meteo.js debe ir antes de app.js');
+  assert.ok(i('enso.js')<i('app.js'),'enso.js debe ir antes de app.js');
 });
 
 test('las librerías de CDN están fijadas a una versión exacta',()=>{
@@ -27,10 +28,10 @@ test('las librerías de CDN están fijadas a una versión exacta',()=>{
 });
 
 test('los scripts de js/ no tienen errores de sintaxis',()=>{
-  for(const f of ['js/app.js','js/noaa.js','js/meteo.js'])
+  for(const f of ['js/app.js','js/noaa.js','js/meteo.js','js/enso.js'])
     assert.doesNotThrow(()=>new vm.Script(leer(f),{filename:f}),`error de sintaxis en ${f}`);
 });
 
 test('el footer da crédito a las fuentes de datos',()=>{
-  for(const fuente of ['Open-Meteo','NOAA','Natural Earth'])assert.ok(html.includes(fuente),`falta el crédito a ${fuente}`);
+  for(const fuente of ['Open-Meteo','NOAA','Climate Prediction Center','Natural Earth'])assert.ok(html.includes(fuente),`falta el crédito a ${fuente}`);
 });

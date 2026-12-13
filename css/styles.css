@@ -88,3 +88,11 @@ svg.wxs{grid-area:s;width:100%;height:34px;display:block}
 .wxt{margin-top:8px;line-height:1.45}
 .wxt .cm{display:block;margin-top:6px;color:var(--mute);font-size:12px}
 .wxt a{color:inherit}
+
+/* Fase de El Niño / La Niña (ONI de NOAA CPC) */
+.meta .enso{color:var(--f);font-weight:600;white-space:nowrap}
+.meta .enso::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--f);margin-right:5px;vertical-align:1px}
+.ph .hoy{margin-top:8px;color:var(--ink)}
+svg.oni{width:100%;height:60px;display:block;margin:4px 0 2px}
+svg.oni .cero{stroke:var(--mute);stroke-width:1}
+svg.oni .umb{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3;stroke-opacity:.6}
