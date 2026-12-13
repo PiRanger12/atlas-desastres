@@ -1,2 +1,52 @@
+# --- Dependencias de Node ---
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+
+# --- Sistema operativo ---
 .DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Editores e IDE ---
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Configuración local y secretos (API keys, tokens) ---
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# --- Builds, salidas y cobertura ---
+dist/
+build/
+coverage/
+.nyc_output/
+*.log
+tmp/
+.cache/
+
+# --- Datos descargados o intermedios ---
+# Los datos versionados (data/desastres.json, data/paises.topo.json) se mantienen.
+# Descargas crudas de NOAA/ERA5/ONI y cachés locales no se suben:
+data/raw/
+data/cache/
+data/tmp/
+
+# --- Python (por si se agregan scripts de análisis, p. ej. ENSO) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
